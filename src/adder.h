@@ -148,7 +148,7 @@ public:
 
         // Predict row i of a block, if it is a cross-correlation, and combine
         // it with the block's data, with the same arithmetic as the
-        // row-by-row version this replaced
+        // row-by-row version this replaced (noise, if any, is added afterwards)
         auto predictRow = [&](Block& b, size_t i, std::complex<double>* modelData)
         {
             const size_t a1 = b.antenna1[i], a2 = b.antenna2[i];
@@ -196,11 +196,18 @@ public:
             Block& current = blocks[k % 2];
             Block& other = blocks[(k+1) % 2];
             boost::thread_group workers;
-            predictBlock(current, workers);
-            if(k != 0)
-                writeBlock(other);
-            if((k+1)*blockRows < nRow)
-                readBlock(other, (k+1)*blockRows);
+            try {
+                predictBlock(current, workers);
+                if(k != 0)
+                    writeBlock(other);
+                if((k+1)*blockRows < nRow)
+                    readBlock(other, (k+1)*blockRows);
+            } catch(...) {
+                // The workers use this function's locals: let them finish
+                // before the error propagates
+                workers.join_all();
+                throw;
+            }
             const clock::time_point t = clock::now();
             workers.join_all();
             waitSeconds += seconds(t);
