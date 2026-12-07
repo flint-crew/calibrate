@@ -148,7 +148,11 @@ def applysolutions_args(
 
 
 def addmodel_args(
-    ms_path: Path, model: Path = MODEL_1934, datacolumn: str = "DATA", mode: str = "a"
+    ms_path: Path,
+    model: Path = MODEL_1934,
+    datacolumn: str = "DATA",
+    mode: str = "a",
+    extra: Iterable[str] = (),
 ) -> list[str]:
     """Arguments for ``addmodel`` as Flint's ``add_model_options_to_command`` builds them.
 
@@ -157,8 +161,17 @@ def addmodel_args(
         model (Path, optional): Sky model. Defaults to MODEL_1934.
         datacolumn (str, optional): Column to modify. Defaults to "DATA".
         mode (str, optional): a(dd), s(ubtract), c(opy) or z(ero). Defaults to "a".
+        extra (Iterable[str], optional): Additional options, placed before the positional arguments. Defaults to ().
 
     Returns:
         list[str]: The arguments
     """
-    return ["-datacolumn", datacolumn, "-m", mode, str(model), str(ms_path)]
+    return [
+        "-datacolumn",
+        datacolumn,
+        "-m",
+        mode,
+        *extra,
+        str(model),
+        str(ms_path),
+    ]

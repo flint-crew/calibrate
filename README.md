@@ -120,8 +120,9 @@ applysolutions
 
 ```bash
 addmodel
-# Usage: addmodel [-usemodelcol] [-datacolumn <COLUMN>] [-m <a|s|c|z>] [-n <σ>] <model> <ms>
+# Usage: addmodel [-usemodelcol] [-datacolumn <COLUMN>] [-m <a|s|c|z>] [-n <σ>] [-j <threads>] <model> <ms>
 # Modify visibilities using a model. If -usemodelcol is specified then the MODEL_DATA column is used as the source model otherwise the specified component model file is used. The modification to use is defined with the mode switch(-m) where a=add model to visibilities (default), s=subtract model from visibilities, c=copy model to visibilities, z=zero visibilities.
+# -j sets the number of threads that predict the model (default: the number of CPUs the process may run on).
 ```
 ## Testing
 
