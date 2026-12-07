@@ -1,0 +1,5 @@
+# Style of the C++ code, applied by the clang-format hook in
+# .pre-commit-config.yaml
+BasedOnStyle: Google
+# Includes stay in the order they were written
+SortIncludes: false
