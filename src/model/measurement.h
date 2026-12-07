@@ -1,7 +1,7 @@
 #ifndef MODEL_MEASUREMENT_H
 #define MODEL_MEASUREMENT_H
 
-//#define EXTRA_ASSERTIONS 1
+// #define EXTRA_ASSERTIONS 1
 
 #include <cstring>
 
@@ -16,14 +16,14 @@ class Measurement {
     }
   }
 
-  Measurement(const Measurement &source)
+  Measurement(const Measurement& source)
       : _frequencyHz(source._frequencyHz), _bandWidthHz(source._bandWidthHz) {
     memcpy(_fluxDensities, source._fluxDensities, sizeof(long double) * 4);
     memcpy(_fluxDensityStddevs, source._fluxDensityStddevs,
            sizeof(long double) * 4);
   }
 
-  Measurement &operator=(const Measurement &source) {
+  Measurement& operator=(const Measurement& source) {
     _frequencyHz = source._frequencyHz;
     _bandWidthHz = source._bandWidthHz;
     memcpy(_fluxDensities, source._fluxDensities, sizeof(long double) * 4);
@@ -32,19 +32,19 @@ class Measurement {
     return *this;
   }
 
-  void operator+=(const Measurement &rhs) {
+  void operator+=(const Measurement& rhs) {
     for (size_t p = 0; p != 4; ++p) {
       _fluxDensities[p] += rhs._fluxDensities[p];
     }
   }
 
-  void AverageWidth(const Measurement &rhs) {
+  void AverageWidth(const Measurement& rhs) {
     for (size_t p = 0; p != 4; ++p) {
       _fluxDensities[p] = (_fluxDensities[p] + rhs._fluxDensities[p]) * 0.5;
     }
   }
 
-  void AverageWidth(const Measurement &rhs, double weight) {
+  void AverageWidth(const Measurement& rhs, double weight) {
     for (size_t p = 0; p != 4; ++p) {
       _fluxDensities[p] =
           (_fluxDensities[p] * (1.0 - weight) + rhs._fluxDensities[p] * weight);
@@ -106,7 +106,7 @@ class Measurement {
 
   void SetBandWidthHz(double bandwidthHz) { _bandWidthHz = bandwidthHz; }
 
-  void ToStream(std::ostream &s) const {
+  void ToStream(std::ostream& s) const {
     s << "    measurement {\n"
          "      frequency "
       << (_frequencyHz / 1000000.0)

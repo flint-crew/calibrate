@@ -139,3 +139,22 @@ CALIBRATE_BIN_DIR=/path/to/build pytest  # a specific build
 Setting `BASELINE_BIN_DIR` to a build of `main` also runs the regression tests,
 which check that every existing option still gives byte-identical output. See
 [`tests/README.md`](tests/README.md) for details.
+
+## Code style
+
+The C++ code is formatted with clang-format, in Google style (see
+[`.clang-format`](.clang-format)). [pre-commit](https://pre-commit.com) runs it,
+together with the checks for the Python tests, and CI fails if a file is not
+formatted:
+
+```bash
+pip install pre-commit
+pre-commit install          # format the files of every commit
+pre-commit run --all-files  # or format everything now
+```
+
+One commit reformatted all the C++ code. To leave it out of `git blame`:
+
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```

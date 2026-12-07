@@ -30,7 +30,7 @@ class Tokenizer {
       throw std::runtime_error("Expecting boolean");
   }
 
-  bool getToken(std::string &token) {
+  bool getToken(std::string& token) {
     if (!_stream->good()) return false;
 
     std::stringstream s;
@@ -89,11 +89,11 @@ class Tokenizer {
     return true;
   }
 
-  void SetStream(std::ifstream &stream) { _stream = &stream; }
-  std::ifstream &Stream() { return *_stream; }
-  const std::ifstream &Stream() const { return *_stream; }
+  void SetStream(std::ifstream& stream) { _stream = &stream; }
+  std::ifstream& Stream() { return *_stream; }
+  const std::ifstream& Stream() const { return *_stream; }
 
-  std::ifstream *_stream;
+  std::ifstream* _stream;
 };
 
 #endif
