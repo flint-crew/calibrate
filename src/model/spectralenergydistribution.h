@@ -15,12 +15,12 @@
 #include <limits>
 #include <stdexcept>
 
-//#define EXTRA_ASSERTIONS 1
+// #define EXTRA_ASSERTIONS 1
 
 class SpectralEnergyDistribution {
  public:
   virtual ~SpectralEnergyDistribution() {}
-  virtual SpectralEnergyDistribution *Clone() const = 0;
+  virtual SpectralEnergyDistribution* Clone() const = 0;
   virtual std::string ToString() const = 0;
   virtual long double FluxAtFrequencyFromIndex(long double frequencyHz,
                                                size_t pIndex) const = 0;
@@ -30,9 +30,9 @@ class SpectralEnergyDistribution {
   virtual long double AverageFlux(
       long double startFrequency, long double endFrequency,
       aocommon::PolarizationEnum polarization) const = 0;
-  virtual bool operator<(const SpectralEnergyDistribution &other) const = 0;
+  virtual bool operator<(const SpectralEnergyDistribution& other) const = 0;
   virtual void operator*=(double factor) = 0;
-  virtual void operator+=(const SpectralEnergyDistribution &other) = 0;
+  virtual void operator+=(const SpectralEnergyDistribution& other) = 0;
   virtual long double ReferenceFrequencyHz() const = 0;
 
   long double FluxAtFrequency(long double frequencyHz,
@@ -71,11 +71,11 @@ class SpectralEnergyDistribution {
                             long double startFreq, long double endFreq,
                             aocommon::PolarizationEnum polarization) const {
     // With one channel the ramp is undefined (0/0), so use startFreq
-    long double freq =
-        channelCount > 1 ? startFreq + (long double)channelIndex *
-                                           (endFreq - startFreq) /
-                                           (long double)(channelCount - 1)
-                         : startFreq;
+    long double freq = channelCount > 1
+                           ? startFreq + (long double)channelIndex *
+                                             (endFreq - startFreq) /
+                                             (long double)(channelCount - 1)
+                           : startFreq;
     return FluxAtFrequency(freq, polarization);
   }
 

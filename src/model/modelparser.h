@@ -20,13 +20,13 @@ class ModelParser : private Tokenizer {
    * 'ao' source model format. This function advances the stream
    * to the next line.
    */
-  static bool IsInModelFormat(std::istream &stream) {
+  static bool IsInModelFormat(std::istream& stream) {
     std::string line;
     std::getline(stream, line);
     return versionLineIsCorrect(line);
   }
 
-  void Parse(Model &model, std::ifstream &stream) {
+  void Parse(Model& model, std::ifstream& stream) {
     SetStream(stream);
 
     std::string line;
@@ -48,7 +48,7 @@ class ModelParser : private Tokenizer {
  private:
   bool _fileVersion1_0;
 
-  static bool versionLineIsCorrect(const std::string &line) {
+  static bool versionLineIsCorrect(const std::string& line) {
     const std::string headerStart = "skymodel fileformat ";
     if (line.substr(0, headerStart.size()) != headerStart) return false;
     std::string version = line.substr(headerStart.size());
@@ -56,7 +56,7 @@ class ModelParser : private Tokenizer {
     return true;
   }
 
-  void parseVersionLine(const std::string &line) {
+  void parseVersionLine(const std::string& line) {
     const std::string headerStart = "skymodel fileformat ";
     if (line.substr(0, headerStart.size()) != headerStart)
       throw std::runtime_error(
@@ -77,7 +77,7 @@ class ModelParser : private Tokenizer {
       _fileVersion1_0 = false;
   }
 
-  void parseSource(ModelSource &source) {
+  void parseSource(ModelSource& source) {
     std::string token;
     getToken(token);
     if (token != "{") throw std::runtime_error("Expecting {");
@@ -95,7 +95,7 @@ class ModelParser : private Tokenizer {
     }
   }
 
-  void parseComponent(ModelComponent &component) {
+  void parseComponent(ModelComponent& component) {
     std::string token;
     getToken(token);
     if (token != "{") throw std::runtime_error("Expecting {");
@@ -158,7 +158,7 @@ class ModelParser : private Tokenizer {
         throw std::runtime_error("Unknown keyname in component");
     }
   }
-  void parseMeasurement(Measurement &measurement) {
+  void parseMeasurement(Measurement& measurement) {
     std::string token;
     getToken(token);
     if (token != "{") throw std::runtime_error("Expecting {");
@@ -202,7 +202,7 @@ class ModelParser : private Tokenizer {
     }
   }
 
-  void parsePowerLawSED(PowerLawSED &sed) {
+  void parsePowerLawSED(PowerLawSED& sed) {
     std::string token;
     getToken(token);
     if (token != "{") throw std::runtime_error("Expecting {");
